@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="木旭林晖的 CET Listening Studio 项目案例。从一句听不清的英语出发，把盲听、解析和复习连成一条学习路径。">
+  <title>CET Listening Studio · 木旭林晖</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="project-refinement.css?v=20261129-1">
+  <link rel="stylesheet" href="listening-case.css">
+  <script src="experience.js?v=20261025-2" defer></script>
+  <script src="project-pages.js?v=20261129-1" defer></script>
+  <script src="listening-case.js" defer></script>
+</head>
+<body class="design-refined listening-case">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header scene-header">
+    <a class="wordmark" href="index.html#home" aria-label="木旭林晖，返回首页">muxu<span>.</span>world</a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <a class="is-current" href="projects.html">项目</a>
+      <a href="books.html">书籍</a>
+      <a href="growth.html">成长</a>
+      <a href="writing.html">文章</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github mono" href="https://github.com/9-GETOVER-9" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+      <button class="theme-toggle" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">☼</span><span class="toggle-track" aria-hidden="true"><i></i></span><span aria-hidden="true">☾</span></button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <button class="menu-overlay" type="button" aria-label="关闭导航"></button>
+    <nav class="menu-sheet" aria-label="移动端导航">
+      <a href="index.html#home">首页</a><a href="projects.html">项目</a><a href="books.html">书籍</a>
+      <a href="growth.html">成长</a><a href="writing.html">文章</a><a href="about.html">关于</a>
+    </nav>
+  </div>
+  <main id="main" class="case-main">
+    <nav class="case-breadcrumb" aria-label="当前位置">
+      <a href="projects.html">← 返回项目</a>
+      <span>学习产品</span>
+    </nav>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <h1 id="case-title"><span>CET Listening</span> Studio<span class="period">.</span></h1>
+        <p class="case-statement">把一句没听清的英语，变成下次还能练的材料。</p>
+        <p class="case-intro">我从自己的听力练习出发，做了一个能逐句听、看解析、收集难点并回到复习的英语学习网站。</p>
+        <div class="case-actions">
+          <a class="case-primary" href="#try">试听一道</a>
+          <a class="case-secondary" href="https://www.listening.website/" target="_blank" rel="noopener noreferrer">访问听力站 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="case-preview">
+        <div class="case-screenshot-bar"><span>Listening Studio · 答案解析</span><a href="assets/listening-case/answer.png" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></div>
+        <div class="case-screenshot-viewport case-screenshot-hero">
+          <img src="assets/listening-case/answer.png" alt="听力站的真实界面，展示原句、中文释义、短语与发音解析，以及收藏和复习选项。" width="1920" height="1080" fetchpriority="high">
+        </div>
+        <figcaption>公开站游客界面，截于 <time datetime="2026-10-24">2026 年 10 月 24 日</time>。</figcaption>
+      </figure>
+    </section>
+
+    <div class="case-overview">
+      <dl>
+        <div><dt>项目状态</dt><dd>已公开，持续迭代</dd></div>
+        <div><dt>我的工作</dt><dd>发现需求、设计练习流程、用 AI 辅助实现与迭代</dd></div>
+        <div><dt>练习路径</dt><dd>盲听 → 对照解析 → 收进难点本 → 复习</dd></div>
+      </dl>
+      <nav aria-label="案例章节">
+        <a href="#try">试听</a>
+        <a href="#discovery"><span aria-hidden="true">水 · </span>发现卡点</a>
+        <a href="#build"><span aria-hidden="true">金 · </span>产品实现</a>
+        <a href="#review"><span aria-hidden="true">土 · </span>使用与复盘</a>
+      </nav>
+    </div>
+
+    <section class="case-section case-exercise" id="try" aria-labelledby="try-title">
+      <div class="case-section-intro">
+        <h2 id="try-title">先听一句。</h2>
+        <p>听完选出你听到的时间，再核对原句。可以随时重听。</p>
+        <p class="case-note">这是为作品集制作的原创题例，使用合成语音。</p>
+      </div>
+      <div class="case-player">
+        <audio controls preload="none" src="assets/listening-case/library-saturday.mp3" aria-label="英语试听题音频">
+          <a href="assets/listening-case/library-saturday.mp3">打开试听音频</a>
+        </audio>
+        <form class="case-quiz" id="case-quiz" hidden>
+          <fieldset>
+            <legend>星期六，图书馆几点开门？</legend>
+            <div class="case-options">
+              <label><input type="radio" name="opening-time" value="eight" required> 8:00</label>
+              <label><input type="radio" name="opening-time" value="nine"> 9:00</label>
+              <label><input type="radio" name="opening-time" value="ten"> 10:00</label>
+            </div>
+          </fieldset>
+          <div class="case-actions">
+            <button class="case-primary" type="submit">查看反馈</button>
+            <button class="case-secondary" type="reset" hidden>重练这句</button>
+          </div>
+        </form>
+        <p id="case-feedback" class="case-feedback" role="status"></p>
+        <details class="case-transcript">
+          <summary>原句与解析</summary>
+          <p lang="en">The library opens <strong>at nine</strong> on Saturdays.</p>
+          <p>图书馆每周六九点开门。<strong lang="en">at nine</strong> 提供具体时间，<strong lang="en">on Saturdays</strong> 说明这条时间适用于每周六。重听时，先抓住 nine，再确认后面的日期。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="case-section case-story" id="discovery" aria-labelledby="discovery-title">
+      <div class="case-story-heading"><span class="case-glyph case-water" aria-hidden="true">水</span><h2 id="discovery-title">我是怎么发现卡点的</h2></div>
+      <div>
+        <p>我自己就是这个产品最早的使用者。在做听力练习时，一整段可以听懂大意，碰到某句还是会卡住。对照原文能解答当下的疑惑，可如果那句没有留下来，下次复习还要重新找。</p>
+        <p>我想让自己练完之后能回答三个问题：<strong>刚才哪句没听清？是什么地方卡住？下一次怎么把它找回来？</strong></p>
+      </div>
+    </section>
+
+    <section class="case-section case-build" id="build" aria-labelledby="build-title">
+      <div class="case-story-heading"><span class="case-glyph case-metal" aria-hidden="true">金</span><h2 id="build-title">把盲听、解析和复习接起来</h2></div>
+      <div class="case-evidence">
+        <figure>
+          <a class="case-screenshot-viewport case-screenshot-listen" href="assets/listening-case/listen-hidden.png" target="_blank" rel="noopener noreferrer"><img src="assets/listening-case/listen-hidden.png" alt="盲听卡片带有播放、速度和显示答案按钮" width="1920" height="1080" loading="lazy"></a>
+          <figcaption><strong>先盲听</strong><p>答案默认收起。没听清时可以重播，或试试 0.75 倍速。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="case-screenshot-viewport case-screenshot-analysis" href="assets/listening-case/answer.png" target="_blank" rel="noopener noreferrer"><img src="assets/listening-case/answer.png" alt="答案页显示短语、连读、弱读与语法说明" width="1920" height="1080" loading="lazy"></a>
+          <figcaption><strong>找出卡点</strong><p>翻开原文后，用短语、发音和语法解释帮助定位没听懂的地方。</p></figcaption>
+        </figure>
+        <figure>
+          <a class="case-screenshot-viewport case-screenshot-notes" href="assets/listening-case/notebook.png" target="_blank" rel="noopener noreferrer"><img src="assets/listening-case/notebook.png" alt="难点本的发音分类里保留了原句及出处" width="1920" height="1080" loading="lazy"></a>
+          <figcaption><strong>留下来重练</strong><p>把发音等难点收进难点本，需要时可以回到原句继续练。</p></figcaption>
+        </figure>
+      </div>
+      <p class="case-note">以上为同一次游客练习截取的三个界面。点击可查看原图。</p>
+    </section>
+
+    <section class="case-section case-story" id="review" aria-labelledby="review-title">
+      <div class="case-story-heading"><span class="case-glyph case-earth" aria-hidden="true">土</span><h2 id="review-title">一次使用记录</h2></div>
+      <div>
+        <p>一次游客验证用一段四级新闻走通了「盲听 → 显示答案 → 收藏发音 → 在难点本找到原句」。例如，解析把 <strong lang="en">number of</strong> 的连读标了出来，收藏后仍能看到这句来自哪一篇材料。</p>
+        <p>这次记录验证了流程能走通。接下来想观察第一次使用的人能不能独立完成这条路径，以及他们下一次练习时会不会回来打开收藏。学习效果还需要真实使用反馈。</p>
+        <a class="case-secondary" href="https://www.listening.website/" target="_blank" rel="noopener noreferrer">打开听力站 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 木旭林晖</span><a href="projects.html">浏览其他项目 ↗</a></footer>
+</body>
+</html>

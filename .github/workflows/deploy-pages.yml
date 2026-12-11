@@ -43,6 +43,7 @@ jobs:
           cp index.html _site/index.html
           cp sw.js _site/sw.js
           cp -R dashboard _site/dashboard
+          cp -R muxu-portfolio _site/muxu-portfolio
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
