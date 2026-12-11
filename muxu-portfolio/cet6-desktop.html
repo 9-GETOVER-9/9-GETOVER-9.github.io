@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="六级听力训练 Windows 桌面应用案例。通过错题重听、答案句定位和逐篇听看训练，把套卷练习接到间隔复习。">
+  <title>六级听力训练 · 木旭林晖</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-pages.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="project-refinement.css?v=20261201-2">
+  <link rel="stylesheet" href="listening-case.css?v=20261201-2">
+  <script src="experience.js?v=20261025-2" defer></script>
+  <script src="project-pages.js?v=20261201-2" defer></script>
+</head>
+<body class="design-refined cet6-case">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header scene-header">
+    <a class="wordmark" href="index.html#home" aria-label="木旭林晖，返回首页">muxu<span>.</span>world</a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="index.html#home">首页</a><a class="is-current" href="projects.html">项目</a><a href="books.html">书籍</a>
+      <a href="growth.html">成长</a><a href="writing.html">文章</a><a href="about.html">关于</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github mono" href="https://github.com/9-GETOVER-9" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+      <button class="theme-toggle" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">☼</span><span class="toggle-track" aria-hidden="true"><i></i></span><span aria-hidden="true">☾</span></button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <button class="menu-overlay" type="button" aria-label="关闭导航"></button>
+    <nav class="menu-sheet" aria-label="移动端导航">
+      <a href="index.html#home">首页</a><a href="projects.html">项目</a><a href="books.html">书籍</a>
+      <a href="growth.html">成长</a><a href="writing.html">文章</a><a href="about.html">关于</a>
+    </nav>
+  </div>
+
+  <main id="main" class="case-main">
+    <nav class="case-breadcrumb" aria-label="当前位置">
+      <a href="projects.html">← 返回项目</a>
+      <span>Windows 本地应用</span>
+    </nav>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="mono scene-kicker">学习产品 · 金 × 木</p>
+        <h1 id="case-title"><span>六级听力训练<span class="period">。</span></span></h1>
+        <p class="case-statement">做完套卷，回到真正没听清的那一句。</p>
+        <p class="case-intro">我把六级套卷练习、错题重听和按篇精听放进同一个桌面应用。做完一套题，可以沿着原音找到漏听的位置，再把需要重练的内容留到之后。</p>
+        <div class="case-actions"><a class="case-primary" href="#training">看训练流程 ↓</a></div>
+      </div>
+      <figure class="case-preview">
+        <div class="case-screenshot-bar"><span>六级听力训练 · 听看分离目录</span><a href="assets/cet6-desktop/study-catalog.png" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></div>
+        <img src="assets/cet6-desktop/study-catalog.png" width="2139" height="1445"
+          alt="桌面应用的听看分离目录，可按年份筛选套卷并进入篇章训练，界面显示共 39 套、273 篇。">
+        <figcaption>0.5.22 打包版验证截图，<time datetime="2026-11-30">2026 年 11 月 30 日</time>。</figcaption>
+      </figure>
+    </section>
+
+    <div class="case-overview">
+      <dl>
+        <div><dt>版本</dt><dd>0.5.22 · Windows 桌面应用</dd></div>
+        <div><dt>篇章目录</dt><dd>39 套听力试卷 · 273 篇</dd></div>
+        <div><dt>实现</dt><dd>Electron、Node.js、本地进度与 FSRS 间隔复习</dd></div>
+      </dl>
+    </div>
+
+    <section id="training" class="case-section case-story" aria-labelledby="training-title">
+      <div class="case-section-intro"><h2 id="training-title">从套卷走到篇章</h2></div>
+      <div>
+        <p><strong>套卷与二遍重听。</strong> 第一遍作答后，第二遍保留答对的选项，只播放错题和未答题对应的片段。可以重答这些题，交卷后回看两遍成绩。</p>
+        <p><strong>答案句复盘。</strong> 从题目定位到原文，播放已对齐的句子，或者手动给当前题标上对应句子。在盲听方格里先标出卡点，翻面后再看同一位置的原文。</p>
+        <p><strong>九步听看训练。</strong> 先遮住原文听大意、句意和细节，再翻面精读，继续做遮文核对、影子跟读、卡点回听和变速纯听。练习完成后保留自评和复习日期。</p>
+      </div>
+    </section>
+
+    <section class="case-section case-story" aria-labelledby="design-title">
+      <div class="case-section-intro"><h2 id="design-title">让卡点能被找回来</h2></div>
+      <div>
+        <p>播放时让高亮跟随音频。滚动或标记时先留在手头的位置，点「回到播放处」再恢复跟随。有逐词时间的篇章按对齐数据提示，缺少逐词时间时采用句内估算。</p>
+        <p>篇章完成后可以重练，也可以直接展开本篇对应题目。即使先交了别的部分，再来练这一篇，也能准确找到本篇题目。已交卷情形下，题目预览保持只读。</p>
+        <p>我之前也在「九分学长改善」项目里做过分遍练习与错题复盘增强。「六级听力训练」独立运行，使用本机六级材料，按套保存进度，无需账号。</p>
+      </div>
+    </section>
+
+    <section class="case-section case-story" aria-labelledby="verification-title">
+      <div class="case-section-intro"><h2 id="verification-title">打包版验证</h2></div>
+      <div>
+        <p>0.5.22 打包版的测试记录覆盖作答与重听、播放与原文跟随、标记保存，以及九步训练完成后重新进入、查看对应题目和重练。</p>
+        <a class="case-secondary" href="projects.html">查看其余项目 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 木旭林晖</span><span class="mono">LEARN · MAKE · GROW</span><a href="index.html#home">返回首页 ↗</a></footer>
+</body>
+</html>

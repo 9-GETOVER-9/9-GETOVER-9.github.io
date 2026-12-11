@@ -1,0 +1,152 @@
+/* Living geometry, shared by all six pages. Static grids remain the no-JS fallback. */
+.living-grid,.pointer-atmosphere{position:fixed;inset:0;width:100%;height:100%;pointer-events:none!important}
+.living-grid{z-index:0}.pointer-atmosphere{z-index:90}
+body>main,body>.site-footer{position:relative;z-index:1}
+.element-cursor{position:fixed;left:0;top:0;z-index:800;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;border:1px solid var(--green);border-radius:50%;opacity:0;transition:opacity .2s,width .25s,height .25s,margin .25s,background .25s;will-change:transform}
+.element-cursor::before{content:'';position:absolute;width:3px;height:3px;border-radius:50%;background:var(--red);right:-2px;top:4px}
+.element-cursor.is-visible{opacity:.65}.element-cursor.is-over-link{width:42px;height:42px;margin:-21px 0 0 -21px;background:color-mix(in srgb,var(--green) 7%,transparent)}
+.element-living-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mask-image:linear-gradient(#000 0%,#000 45%,transparent 73%)}
+.design-refined .element-panel{min-height:535px;background:radial-gradient(ellipse at 75% 15%,color-mix(in srgb,var(--element-accent) 11%,var(--panel)),var(--panel) 68%)}
+.design-refined .element-panel .element-glyph{top:-15px;right:7%;font-size:clamp(230px,24vw,360px);opacity:.7}
+.design-refined .element-panel .element-orbit{display:none}
+/* Five Elements opening. Only the artwork is masked so Skip remains usable. */
+html:has(.entry-overlay) { background-color: #090e0c; }
+.entry-overlay {
+  width: 100vw;
+  background: transparent;
+  animation: none;
+}
+.entry-visual {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #15241c 0%, #0d1712 49%, #090e0c 82%);
+}
+.entry-overlay[data-phase="exit"] .entry-visual {
+  opacity: var(--entry-cover-opacity, 1);
+}
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .entry-overlay[data-phase="exit"] .entry-visual {
+    opacity: 1;
+    mask-image: radial-gradient(circle at var(--entry-hole-x, 50%) var(--entry-hole-y, 48%), transparent var(--entry-hole, 0px), #000 calc(var(--entry-hole, 0px) + 2px));
+  }
+}
+.entry-grid {
+  clip-path: none;
+  animation: none;
+  background-size: clamp(34px, 5vw, 72px) clamp(34px, 5vw, 72px);
+  opacity: .53;
+  mask-image: radial-gradient(circle at 50% 48%, #000, #0008 calc(var(--entry-grid-reach, 0px) * .72), transparent var(--entry-grid-reach, 0px));
+}
+.entry-grid::before, .entry-grid::after { display: none; }
+.element-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.entry-topline {
+  position: absolute;
+  z-index: 2;
+  top: clamp(24px, 4vw, 54px);
+  left: clamp(20px, 5vw, 70px);
+  color: #b6c5b4;
+  letter-spacing: .25em;
+  font-size: 12px;
+}
+.entry-stage {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 2;
+}
+.entry-node {
+  --entry-node-size: clamp(74px, 8vw, 126px);
+  position: absolute;
+  left: calc(var(--entry-node-size) * -.5);
+  top: calc(var(--entry-node-size) * -.5);
+  width: var(--entry-node-size);
+  height: var(--entry-node-size);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  border: 1px solid color-mix(in srgb, var(--node-color) 70%, #17221c);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--node-color) 12%, #101913), #0b120e 75%);
+  color: color-mix(in srgb, var(--node-color) 68%, #f7f0d9);
+  box-shadow: 0 0 35px color-mix(in srgb, var(--node-color) 20%, transparent);
+  font: clamp(42px, 4.6vw, 72px)/1 Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  will-change: transform, opacity;
+}
+.entry-node::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--node-color) 25%, transparent);
+}
+.entry-identity {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  translate: -50% -50%;
+  z-index: 3;
+  width: max-content;
+  max-width: 75%;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.entry-identity h2 {
+  font: 400 clamp(36px, 5.4vw, 80px)/1.2 Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  letter-spacing: .14em;
+  margin: 0 0 11px;
+  color: #f4efe0;
+  text-shadow: 0 0 32px #cce4ae36;
+}
+.entry-identity p {
+  font-size: 12px;
+  color: #c4ccb6;
+  letter-spacing: .26em;
+  margin: 0;
+}
+.entry-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(28px, 5vw, 52px);
+  left: clamp(20px, 5vw, 70px);
+  width: min(300px, 45%);
+}
+.entry-phase {
+  font-size: 12px;
+  color: #c5d3be;
+  letter-spacing: .12em;
+  margin: 0 0 12px;
+}
+.entry-progress { height: 1px; background: #455344; overflow: hidden; }
+.entry-progress i { display: block; height: 100%; background: #d0dbad; transform-origin: left; transform: scaleX(0); }
+.entry-overlay .entry-skip {
+  z-index: 4;
+  min-height: 44px;
+  bottom: clamp(24px, 4vw, 45px);
+  right: clamp(20px, 5vw, 70px);
+  padding: 0 11px;
+  border: 1px solid #627062;
+  background: #101913;
+  color: #e0e9d6;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+.entry-overlay .entry-skip:focus-visible { outline-color: #d0dbad; }
+@media (max-width:600px) {
+  .design-refined .element-panel { min-height: 540px; }
+  .entry-node { --entry-node-size: clamp(63px, 18vw, 81px); font-size: clamp(36px, 10vw, 46px); }
+  .entry-identity h2 { font-size: clamp(27px, 7.4vw, 38px); letter-spacing: .09em; }
+  .entry-identity p { font-size: 10px; letter-spacing: .18em; }
+  .entry-overlay .entry-skip { right: max(30px, 5vw); }
+  .element-living-art { mask-image: linear-gradient(#000 10%, #000 38%, transparent 65%); }
+}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.element-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.living-grid,.pointer-atmosphere,.element-living-art,.entry-overlay,.home-page .intro-replay{display:none!important}}
+@media print{.living-grid,.pointer-atmosphere,.element-cursor,.entry-overlay{display:none!important}}
